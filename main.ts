@@ -11,9 +11,9 @@ import { join } from "node:path";
 // from sprint to sprint.
 const LINE = "Our deadline moved so often HR gave it its own desk and a parking space.";
 
-// The gate is 1–200 characters: refuse to write a line that would fail it.
-if (LINE.length < 1 || LINE.length > 200) {
-  console.error(`Line is ${LINE.length} characters, outside the 1–200 gate.`);
+// The gate is 1–200 characters, one line: refuse to write a line that would fail it.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+  console.error(`Line is ${LINE.length} characters, outside the 1–200 one-line gate.`);
   process.exit(1);
 }
 
